@@ -1,0 +1,21 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and secrets; example files are safe to commit
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Logs and operating system/editor files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

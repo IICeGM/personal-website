@@ -61,7 +61,7 @@ function HomeSections() {
           {projects.filter((project) => project.featured).map((project) => (
             <article className="home-project" key={project.id}>
               <div className="project-preview">
-                {project.screenshotUrl ? <img className="project-preview-image" src={project.screenshotUrl} alt="" /> : <><Symbol>{project.previewSymbol}</Symbol><span>[Project {project.id} preview]</span></>}
+                {project.screenshotUrl ? <img className="project-preview-image" src={project.screenshotUrl} alt="" loading="lazy" decoding="async" /> : <><Symbol>{project.previewSymbol}</Symbol><span>[Project {project.id} preview]</span></>}
               </div>
               <div className="home-project-copy"><h3>{project.title}</h3><p>{project.shortDescription}</p></div>
               <a className="home-text-link project-link" href={`/projects?project=${project.id}`}>See details <img src={projectArrow} alt="" /></a>

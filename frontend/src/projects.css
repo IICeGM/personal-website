@@ -24,6 +24,12 @@
 .projects-eyebrow { color: #003350; }
 .projects-intro-mobile { display: none; }
 .projects-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+.projects-list-panel { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; }
+.projects-search-label { color: #003350; font-size: 14px; font-weight: 600; }
+.projects-search { width: 100%; padding: 10px 12px; border: 1px solid #ded5dc; border-radius: 8px; background: #fffbfd; color: #1e1b18; font: inherit; }
+.projects-search:focus-visible { outline: 3px solid #3e92cc; outline-offset: 2px; }
+.projects-result-count, .projects-no-results { margin: 0; color: #4a4642; font-size: 13px; line-height: 20px; }
+.projects-timeline { margin-top: 8px; }
 .projects-timeline { position: relative; padding-left: 24px; display: grid; gap: 16px; }
 .projects-timeline::before { content: ''; position: absolute; width: 2px; left: 12px; top: 8px; bottom: 8px; background: #ded5dc; }
 .projects-timeline-item { position: relative; display: flex; flex-direction: column; align-items: start; gap: 4px; width: 100%; text-align: left; padding: 16px; border: 1px solid #ded5dc; border-radius: 12px; background: #fffbfd; color: #1e1b18; cursor: pointer; }
@@ -36,6 +42,10 @@
 .projects-timeline-title { font-size: 16px; line-height: 24px; font-weight: 700; }
 .projects-timeline-role { font-size: 14px; line-height: 20px; }
 .projects-timeline-year { display: none; }
+.projects-pagination { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; color: #4a4642; font-size: 12px; }
+.projects-pagination button { padding: 6px 10px; border: 1px solid #0a2463; border-radius: 8px; color: #0a2463; background: #fffbfd; font: 600 12px/20px 'Space Grotesk', sans-serif; cursor: pointer; }
+.projects-pagination button:disabled { opacity: .45; cursor: not-allowed; }
+.projects-empty-detail { display: grid; place-items: center; min-height: 240px; padding: 24px; border: 1px solid #ded5dc; border-radius: 16px; background: #fffbfd; color: #4a4642; text-align: center; }
 .projects-detail { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 32px; background: #fffbfd; border: 1px solid #ded5dc; border-radius: 16px; }
 .projects-detail-header { padding-bottom: 24px; border-bottom: 1px solid #ded5dc; }
 .projects-detail-topline { display: flex; justify-content: space-between; gap: 16px; align-items: center; }

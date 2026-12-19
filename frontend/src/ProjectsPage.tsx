@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Image } from 'lucide-react'
 import { portfolio, projects } from './content'
+import { pageForProject, PROJECTS_PER_PAGE, searchProjects } from './projectCatalog'
 import './projects.css'
 
 function selectedProjectFromUrl() {
@@ -10,20 +11,35 @@ function selectedProjectFromUrl() {
 
 export default function ProjectsPage() {
   const [selectedId, setSelectedId] = useState(selectedProjectFromUrl)
-  const selected = projects.find((project) => project.id === selectedId) ?? projects[0]
+  const [search, setSearch] = useState('')
+  const matchingProjects = useMemo(() => searchProjects(projects, search), [search])
+  const selected = matchingProjects.find((project) => project.id === selectedId) ?? matchingProjects[0]
+  const { page, pageCount, visibleProjects } = pageForProject(matchingProjects, selected?.id ?? 0)
 
   useEffect(() => {
-    const syncSelection = () => setSelectedId(selectedProjectFromUrl())
+    const syncSelection = () => {
+      setSearch('')
+      setSelectedId(selectedProjectFromUrl())
+    }
     window.addEventListener('popstate', syncSelection)
     return () => window.removeEventListener('popstate', syncSelection)
   }, [])
 
-  function selectProject(id: number) {
+  function selectProject(id: number, replace = false) {
     if (id === selectedId) return
     const url = new URL(window.location.href)
     url.searchParams.set('project', String(id))
-    window.history.pushState(null, '', url)
+    if (replace) window.history.replaceState(null, '', url)
+    else window.history.pushState(null, '', url)
     setSelectedId(id)
+  }
+
+  function updateSearch(value: string) {
+    const matches = searchProjects(projects, value)
+    setSearch(value)
+    if (matches.length > 0 && !matches.some((project) => project.id === selectedId)) {
+      selectProject(matches[0].id, true)
+    }
   }
 
   return (
@@ -37,8 +53,22 @@ export default function ProjectsPage() {
         </header>
 
         <div className="projects-layout">
-          <nav className="projects-timeline" aria-label="Project timeline">
-            {projects.map((project) => (
+          <div className="projects-list-panel">
+            <label className="projects-search-label" htmlFor="project-search">Search projects</label>
+            <input
+              id="project-search"
+              className="projects-search"
+              type="search"
+              placeholder="Title, role, or tool"
+              value={search}
+              onChange={(event) => updateSearch(event.target.value)}
+            />
+            <p className="projects-result-count" aria-live="polite">
+              {matchingProjects.length === 1 ? '1 project' : `${matchingProjects.length} projects`}
+              {search.trim() ? ' found' : ''}
+            </p>
+            {visibleProjects.length > 0 && <nav className="projects-timeline" aria-label="Project timeline">
+              {visibleProjects.map((project) => (
               <button
                 className={`projects-timeline-item${selected.id === project.id ? ' is-selected' : ''}`}
                 key={project.id}
@@ -52,9 +82,19 @@ export default function ProjectsPage() {
                 <span className="projects-timeline-role">{project.role}</span>
                 <span className="projects-timeline-year">{project.year}</span>
               </button>
-            ))}
-          </nav>
+              ))}
+            </nav>}
+            {matchingProjects.length === 0 && <p className="projects-no-results">No projects match your search.</p>}
+            {pageCount > 1 && (
+              <nav className="projects-pagination" aria-label="Project pages">
+                <button type="button" disabled={page === 0} onClick={() => selectProject(matchingProjects[(page - 1) * PROJECTS_PER_PAGE].id)}>Previous</button>
+                <span>Page {page + 1} of {pageCount}</span>
+                <button type="button" disabled={page === pageCount - 1} onClick={() => selectProject(matchingProjects[(page + 1) * PROJECTS_PER_PAGE].id)}>Next</button>
+              </nav>
+            )}
+          </div>
 
+          {selected ? (
           <article className="projects-detail" id="selected-project" aria-live="polite">
             <header className="projects-detail-header">
               <div className="projects-detail-topline">
@@ -67,7 +107,7 @@ export default function ProjectsPage() {
 
             <div className="projects-preview">
               {selected.screenshotUrl ? (
-                <img className="projects-preview-image" src={selected.screenshotUrl} alt={selected.screenshotAlt || `Screenshot of ${selected.title}`} />
+                <img className="projects-preview-image" src={selected.screenshotUrl} alt={selected.screenshotAlt || `Screenshot of ${selected.title}`} loading="lazy" decoding="async" />
               ) : (
                 <><Image aria-hidden="true" /><span className="projects-preview-desktop">[Screenshot / preview placeholder for Project {selected.id}]</span><span className="projects-preview-mobile">[Project {selected.id} screenshot]</span></>
               )}
@@ -102,6 +142,9 @@ export default function ProjectsPage() {
               <a href="/#contact">Get in touch</a>
             </div>
           </article>
+          ) : (
+            <div className="projects-empty-detail">Try a different search to see project details.</div>
+          )}
         </div>
       </div>
     </div>

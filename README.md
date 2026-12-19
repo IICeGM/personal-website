@@ -1,6 +1,6 @@
 # Portfolio project
 
-โปรเจกต์สำหรับฝึก Software Engineering และ DevOps ผ่านการพัฒนาเว็บไซต์ Portfolio โครงสร้างนี้เป็นจุดเริ่มต้นเท่านั้น: แบบหน้าจอ เนื้อหา และ hosting ยังไม่ได้กำหนด
+โปรเจกต์สำหรับฝึก Software Engineering และ DevOps ผ่านการพัฒนาเว็บไซต์ Portfolio ปัจจุบันหน้า Home และ Projects เริ่มพัฒนาจากแบบ Figma แล้ว โดยยังใช้ข้อความตัวอย่างและยังไม่ได้เชื่อมข้อมูลจากฐานข้อมูล ส่วน hosting ยังไม่ได้กำหนด
 
 ## โครงสร้าง
 
@@ -62,4 +62,18 @@ npm run build
 
 เมื่อมี GitHub repository ที่เลือกไว้แล้ว ให้ตรวจ URL และสิทธิ์ก่อนเชื่อมด้วย `git remote add origin <repository-url>` ตรวจอีกครั้งด้วย `git remote -v` แล้ว push branch ด้วย `git push -u origin <branch-name>` เปิด Pull Request ผ่าน GitHub เพื่ออธิบายการเปลี่ยนแปลง วิธีทดสอบ และขอ review ก่อน merge จากนั้นอัปเดต `main` ในเครื่องก่อนเริ่มงานถัดไป
 
-ยังไม่ได้สร้างหรือผูก GitHub repository: ต้องกำหนดชื่อ repository และเลือก public/private หรือระบุ URL ของ repository ที่มีอยู่ก่อน Git บันทึกชื่อและอีเมลจาก Git configuration ใน commit; ตรวจด้วย `git config user.name` และ `git config user.email` และเลือกอีเมลที่ต้องการเผยแพร่ก่อน push
+โปรเจกต์นี้เชื่อม GitHub repository แล้ว ตรวจ URL ปัจจุบันได้ด้วย `git remote -v` Git บันทึกชื่อและอีเมลจาก Git configuration ใน commit; ตรวจด้วย `git config user.name` และ `git config user.email` และเลือกอีเมลที่ต้องการเผยแพร่ก่อน push
+
+## เติมข้อมูล Portfolio ของตัวเอง
+
+แก้ข้อความและรายการผลงานทั้งหมดที่ `frontend/src/content.ts` ไฟล์เดียว:
+
+1. ใน `portfolio` ใส่ `name`, `targetRole`, `introduction`, ข้อมูล About, สิ่งที่สนใจ, ทักษะ, เครื่องมือ และข้อความชวนติดต่อ แทนข้อความในวงเล็บเหลี่ยม
+2. ใส่อีเมลใน `email` และ URL แบบเต็ม (ขึ้นต้นด้วย `https://`) ใน `githubUrl` และ `linkedinUrl` เมื่อกรอกแล้วรายการติดต่อจะกลายเป็นลิงก์อัตโนมัติ
+3. ใน `projects` แก้แต่ละผลงาน: `title`, `term`, `year`, `role`, คำอธิบายสั้นสำหรับหน้า Home (`shortDescription`), เป้าหมาย (`problem`), สิ่งที่คุณลงมือทำ (`contribution`), `tools` และผลลัพธ์ (`outcome`) ตั้ง `featured: true` สำหรับผลงานที่ต้องการแสดงบนหน้า Home; `id` ของแต่ละรายการต้องไม่ซ้ำกัน ลบรายการตัวอย่างที่ยังไม่มีผลงานจริงได้ แต่ควรเหลืออย่างน้อยหนึ่งรายการ
+4. ถ้ามีรูปหรือ PDF ให้วางใน `frontend/public/` แล้วตั้ง `portraitUrl`, `resumeUrl` หรือ `screenshotUrl` เป็น path เช่น `/portrait.jpg`, `/resume.pdf`, `/project-1.png` พร้อมคำอธิบายภาพใน `portraitAlt` และ `screenshotAlt` ถ้าไม่ใส่รูป เว็บจะแสดงกรอบตัวอย่างไว้ก่อน; ถ้าไม่ใส่เรซูเม่ ปุ่มจะยังถูกปิดไว้
+5. จาก `frontend/` รัน `npm run dev` เพื่อตรวจหน้าจอ แล้วรัน `npm run lint` และ `npm run build` ก่อนส่งงาน
+
+อย่าใส่รหัสผ่านหรือข้อมูลลับใน `content.ts` หรือ repository สาธารณะ หน้า Projects อ่านข้อมูลจากไฟล์นี้โดยตรง ยังไม่ได้เชื่อม backend หรือฐานข้อมูล
+
+หากนำ frontend ไปลง static hosting ให้ตั้งค่า fallback/rewrite ของ `/projects` กลับไปที่ `index.html` เพื่อให้เปิดลิงก์ผลงานโดยตรงหรือรีเฟรชหน้านั้นได้

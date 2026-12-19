@@ -1,0 +1,86 @@
+.projects-page {
+  background: #fff6fe;
+  color: #1e1b18;
+}
+.projects-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 96px;
+}
+.projects-intro { margin-bottom: 32px; }
+.projects-intro h1, .projects-detail h2, .projects-detail h3, .projects-timeline-title {
+  font-family: 'Space Grotesk', 'Geist Variable', sans-serif;
+}
+.projects-intro h1 { margin: 4px 0; font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -.75px; }
+.projects-intro p, .projects-detail p { margin: 0; }
+.projects-intro > p:last-child, .projects-intro-desktop { color: #4a4642; line-height: 24px; max-width: 690px; }
+.projects-eyebrow, .projects-timeline-term, .projects-timeline-year, .projects-preview span, .projects-tools li {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.projects-eyebrow { color: #003350; }
+.projects-intro-mobile { display: none; }
+.projects-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+.projects-timeline { position: relative; padding-left: 24px; display: grid; gap: 16px; }
+.projects-timeline::before { content: ''; position: absolute; width: 2px; left: 12px; top: 8px; bottom: 8px; background: #ded5dc; }
+.projects-timeline-item { position: relative; display: flex; flex-direction: column; align-items: start; gap: 4px; width: 100%; text-align: left; padding: 16px; border: 1px solid #ded5dc; border-radius: 12px; background: #fffbfd; color: #1e1b18; cursor: pointer; }
+.projects-timeline-item::before { content: ''; position: absolute; top: 20px; left: -24px; width: 14px; height: 14px; border: 2px solid #3e92cc; border-radius: 50%; background: #fff6fe; }
+.projects-timeline-item.is-selected { background: #dce1ff; border-color: #0a2463; color: #0a2463; }
+.projects-timeline-item.is-selected::before { border: 0; background: #d8315b; box-shadow: 0 0 0 4px #ffeced; }
+.projects-timeline-item:focus-visible, .projects-contact a:focus-visible { outline: 3px solid #3e92cc; outline-offset: 3px; }
+.projects-timeline-term { color: #4a4642; }
+.is-selected .projects-timeline-term { color: #003350; }
+.projects-timeline-title { font-size: 16px; line-height: 24px; font-weight: 700; }
+.projects-timeline-role { font-size: 14px; line-height: 20px; }
+.projects-timeline-year { display: none; }
+.projects-detail { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 32px; background: #fffbfd; border: 1px solid #ded5dc; border-radius: 16px; }
+.projects-detail-header { padding-bottom: 24px; border-bottom: 1px solid #ded5dc; }
+.projects-detail-topline { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.projects-selected-label { color: #4a4642; font: 11px/16px 'Space Mono', monospace; letter-spacing: .3px; }
+.projects-detail h2 { margin: 8px 0; font-size: 36px; line-height: 44px; letter-spacing: -.5px; font-weight: 700; }
+.projects-summary { color: #4a4642; font-size: 18px; line-height: 28px; }
+.projects-preview { height: 256px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid #ded5dc; border-radius: 12px; background: #f7eef6; color: #4a4642; text-align: center; padding: 12px; }
+.projects-preview svg { width: 36px; height: 36px; }
+.projects-preview-image { width: 100%; height: 100%; object-fit: contain; }
+.projects-preview-mobile { display: none; }
+.projects-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.projects-info-box { padding: 16px; border: 1px solid #ded5dc; background: #fff6fe; border-radius: 12px; }
+.projects-detail h3 { margin: 0 0 4px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.projects-info-box p { color: #4a4642; font-size: 14px; line-height: 20px; }
+.projects-tools ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.projects-tools li { color: #003350; background: #e7f2ff; border: 1px solid #ded5dc; border-radius: 9999px; padding: 4px 8px; }
+.projects-outcome p { font-size: 16px; line-height: 24px; }
+.projects-contact { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid #ded5dc; padding-top: 24px; }
+.projects-contact p { color: #4a4642; font-size: 14px; line-height: 20px; }
+.projects-contact a { flex: none; color: #0a2463; background: #fffbfd; border: 1px solid #0a2463; padding: 9px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 20px; }
+@media (max-width: 900px) {
+  .projects-container { padding: 24px 16px; }
+  .projects-intro h1 { font-size: 32px; line-height: 38px; letter-spacing: -.5px; }
+  .projects-intro-desktop { display: none; }
+  .projects-intro-mobile { display: block; color: #4a4642; font-size: 14px; line-height: 20px; }
+  .projects-layout { display: flex; flex-direction: column; gap: 32px; }
+  .projects-timeline { width: 100%; gap: 8px; }
+  .projects-timeline::before { left: 10px; }
+  .projects-timeline-item { flex-direction: row; justify-content: space-between; align-items: center; }
+  .projects-timeline-item::before { left: -20px; top: 16px; width: 12px; height: 12px; }
+  .projects-timeline-term, .projects-timeline-role { display: none; }
+  .projects-timeline-year { display: block; color: #4a4642; }
+  .projects-detail { width: 100%; padding: 16px; gap: 16px; }
+  .projects-detail-header { padding-bottom: 16px; }
+  .projects-selected-label { display: none; }
+  .projects-detail h2 { font-size: 28px; line-height: 34px; letter-spacing: -.25px; margin: 4px 0; }
+  .projects-summary { font-size: 16px; line-height: 24px; }
+  .projects-preview { height: 176px; border-radius: 8px; }
+  .projects-preview svg { width: 24px; height: 24px; }
+  .projects-preview-desktop { display: none; }
+  .projects-preview-mobile { display: block; }
+  .projects-info-grid { grid-template-columns: 1fr; gap: 16px; }
+  .projects-info-box { border-radius: 8px; }
+  .projects-outcome p { font-size: 14px; line-height: 20px; }
+  .projects-contact { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; }
+  .projects-contact p { display: none; }
+  .projects-contact a { text-align: center; }
+}

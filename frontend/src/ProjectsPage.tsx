@@ -1,0 +1,109 @@
+import { useEffect, useState } from 'react'
+import { Image } from 'lucide-react'
+import { portfolio, projects } from './content'
+import './projects.css'
+
+function selectedProjectFromUrl() {
+  const id = Number(new URLSearchParams(window.location.search).get('project'))
+  return projects.find((project) => project.id === id)?.id ?? projects[0].id
+}
+
+export default function ProjectsPage() {
+  const [selectedId, setSelectedId] = useState(selectedProjectFromUrl)
+  const selected = projects.find((project) => project.id === selectedId) ?? projects[0]
+
+  useEffect(() => {
+    const syncSelection = () => setSelectedId(selectedProjectFromUrl())
+    window.addEventListener('popstate', syncSelection)
+    return () => window.removeEventListener('popstate', syncSelection)
+  }, [])
+
+  function selectProject(id: number) {
+    if (id === selectedId) return
+    const url = new URL(window.location.href)
+    url.searchParams.set('project', String(id))
+    window.history.pushState(null, '', url)
+    setSelectedId(id)
+  }
+
+  return (
+    <div className="projects-page">
+      <div className="projects-container">
+        <header className="projects-intro">
+          <p className="projects-eyebrow">// projects_archive</p>
+          <h1>Projects</h1>
+          <p className="projects-intro-desktop">Select a project from the timeline to explore its goal, my contribution, tools, and outcome.</p>
+          <p className="projects-intro-mobile">Tap a project to view its details below.</p>
+        </header>
+
+        <div className="projects-layout">
+          <nav className="projects-timeline" aria-label="Project timeline">
+            {projects.map((project) => (
+              <button
+                className={`projects-timeline-item${selected.id === project.id ? ' is-selected' : ''}`}
+                key={project.id}
+                type="button"
+                aria-pressed={selected.id === project.id}
+                aria-controls="selected-project"
+                onClick={() => selectProject(project.id)}
+              >
+                <span className="projects-timeline-term">{project.term}</span>
+                <span className="projects-timeline-title">{project.title}</span>
+                <span className="projects-timeline-role">{project.role}</span>
+                <span className="projects-timeline-year">{project.year}</span>
+              </button>
+            ))}
+          </nav>
+
+          <article className="projects-detail" id="selected-project" aria-live="polite">
+            <header className="projects-detail-header">
+              <div className="projects-detail-topline">
+                <span className="projects-eyebrow">{selected.term}</span>
+                <span className="projects-selected-label">Selected project</span>
+              </div>
+              <h2>{selected.title}</h2>
+              <p className="projects-summary">{selected.summary}</p>
+            </header>
+
+            <div className="projects-preview">
+              {selected.screenshotUrl ? (
+                <img className="projects-preview-image" src={selected.screenshotUrl} alt={selected.screenshotAlt || `Screenshot of ${selected.title}`} />
+              ) : (
+                <><Image aria-hidden="true" /><span className="projects-preview-desktop">[Screenshot / preview placeholder for Project {selected.id}]</span><span className="projects-preview-mobile">[Project {selected.id} screenshot]</span></>
+              )}
+            </div>
+
+            <div className="projects-info-grid">
+              <section className="projects-info-box">
+                <h3>Problem or goal</h3>
+                <p>{selected.problem}</p>
+              </section>
+              <section className="projects-info-box">
+                <h3>Role &amp; contribution</h3>
+                <p>{selected.contribution}</p>
+              </section>
+            </div>
+
+            <section className="projects-tools">
+              <h3>Tools &amp; skills used</h3>
+              <ul>{selected.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            </section>
+
+            <section className="projects-info-box projects-outcome">
+              <h3>Outcome &amp; what was learned</h3>
+              <p>{selected.outcome}</p>
+            </section>
+
+            <div className="projects-contact">
+              <div>
+                <h3>Want to talk through this project?</h3>
+                <p>{portfolio.email ? `Reach out at ${portfolio.email}.` : 'Find my contact details on the home page.'}</p>
+              </div>
+              <a href="/#contact">Get in touch</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  )
+}

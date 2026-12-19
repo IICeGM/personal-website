@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Image } from 'lucide-react'
+import AsciiArt from './AsciiArt'
 import { portfolio, projects } from './content'
 import { pageForProject, PROJECTS_PER_PAGE, searchProjects } from './projectCatalog'
 import './projects.css'
@@ -105,11 +105,11 @@ export default function ProjectsPage() {
               <p className="projects-summary">{selected.summary}</p>
             </header>
 
-            <div className="projects-preview">
+            <div className={`projects-preview${selected.screenshotUrl ? '' : ' ascii-preview'}`}>
               {selected.screenshotUrl ? (
                 <img className="projects-preview-image" src={selected.screenshotUrl} alt={selected.screenshotAlt || `Screenshot of ${selected.title}`} loading="lazy" decoding="async" />
               ) : (
-                <><Image aria-hidden="true" /><span className="projects-preview-desktop">[Screenshot / preview placeholder for Project {selected.id}]</span><span className="projects-preview-mobile">[Project {selected.id} screenshot]</span></>
+                <AsciiArt kind={selected.previewSymbol} />
               )}
             </div>
 

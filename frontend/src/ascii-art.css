@@ -1,0 +1,24 @@
+.ascii-art {
+  margin: 0;
+  max-width: 100%;
+  color: inherit;
+  font: 700 12px/1.4 'Space Mono', monospace;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+.project-preview.ascii-preview,
+.projects-preview.ascii-preview {
+  background: #e7f2ff;
+  border-color: #3e92cc;
+  color: #0a2463;
+}
+
+.ascii-preview .ascii-art {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+@media (max-width: 900px) {
+  .portrait-placeholder .ascii-art { font-size: 11px; }
+}

@@ -1,4 +1,4 @@
-import { UserRound } from 'lucide-react'
+import AsciiArt from './AsciiArt'
 import { portfolio } from './content'
 import HomeSections from './HomeSections'
 import ProjectsPage from './ProjectsPage'
@@ -50,9 +50,7 @@ function Hero() {
         <img className="hero-portrait" src={portfolio.portraitUrl} alt={portfolio.portraitAlt || `Portrait of ${portfolio.name}`} />
       ) : (
         <div className="portrait-placeholder">
-          <UserRound aria-hidden="true" size={48} strokeWidth={3} />
-          <span>[Portrait placeholder]</span>
-          <small>1:1 ratio</small>
+          <AsciiArt kind="portrait" />
         </div>
       )}
       <div className="hero-intro">

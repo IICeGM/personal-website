@@ -30,9 +30,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--portfolio-blue)
 button:disabled { cursor: not-allowed; }
 .primary-button { color: white; background: var(--portfolio-primary); border: 1px solid var(--portfolio-primary); }
 .hero { display: grid; grid-template-columns: 1fr 2.1fr; align-items: center; gap: 32px; padding-block: 64px; }
-.portrait-placeholder { aspect-ratio: 1; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; text-align: center; border: 2px dashed var(--portfolio-blue); border-radius: 16px; background: #f7eef6; color: #003350; font: bold 12px monospace; }
+.portrait-placeholder { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 12px; border: 1px solid var(--portfolio-primary); border-radius: 16px; background: var(--portfolio-primary); color: #dce1ff; overflow: hidden; }
 .hero-portrait { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
-.portrait-placeholder small { font-weight: 400; color: var(--portfolio-muted); }
 .hero-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .hero-status { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 4px 8px; background: #ffeced; color: #670022; font: bold 12px 'Space Mono', monospace; }
 .hero-status span { width: 8px; height: 8px; border-radius: 50%; background: var(--portfolio-accent); flex: none; }
@@ -56,8 +55,6 @@ button:disabled { cursor: not-allowed; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding-block: 24px 48px; }
   .portrait-placeholder { width: 160px; }
   .hero-portrait { width: 160px; }
-  .portrait-placeholder svg { width: 28px; height: 28px; }
-  .portrait-placeholder small { display: none; }
   .hero-intro { gap: 12px; }
   .hero-intro > p { font-size: 16px; line-height: 24px; }
   .hero-actions { flex-direction: column; width: 100%; gap: 8px; padding-top: 4px; }

@@ -19,3 +19,6 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local-only AI learning reports (not part of the repository history)
+agent_daily_report/

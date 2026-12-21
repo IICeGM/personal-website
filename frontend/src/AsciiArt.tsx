@@ -2,42 +2,46 @@ import './ascii-art.css'
 
 const artwork: Record<string, string> = {
   portrait: [
-    '+------------------+',
-    '| > hello_world    |',
-    '|                  |',
-    '| { build: true }  |',
-    '| [######....]     |',
-    '+------------------+',
+    '+------------------------+',
+    '| > whoami               |',
+    '|   gritsada.moeithaisong|',
+    '|                        |',
+    '| { stack: "full+k3s" }  |',
+    '| status: [READY_TO_SHIP]|',
+    '+------------------------+',
   ].join('\n'),
   deployed_code: [
-    '+------------------+',
-    '| $ npm run build  |',
-    '| [##########]  OK |',
-    '| $ deploy --live  |',
-    '+------------------+',
+    '[CLIENT] ---> [REST API] ---> [POSTGRES]',
+    '                 |',
+    '     [DOCKER] -> [GHCR] -> [ARGO CD / K3S]',
+    '                 |',
+    '         [CLOUDFLARE TUNNEL]',
   ].join('\n'),
   monitoring: [
-    '+------------------+',
-    '| STATUS  [OK]     |',
-    '| LOAD    [====]   |',
-    '| UPTIME  [....]   |',
-    '+------------------+',
+    '[PROMPT] ---> [MULTI-MODEL RUN]',
+    '                 |',
+    '         [LLM JUDGE / VLM]',
+    '                 |',
+    '       [DEEPSOURCE / JIRA FIX]',
   ].join('\n'),
   code_blocks: [
-    '+------------------+',
-    '| const idea = {}  |',
-    '| idea.build()     |',
-    '| // keep learning |',
-    '+------------------+',
+    '01 // INIT_SYSTEM',
+    '   |-- schema: normalized (3NF)',
+    '   |-- tests : passing',
+    '   `-- build : reproducible',
   ].join('\n'),
   project: [
-    '+------------------+',
-    '|  < project />   |',
-    '|  [  preview  ]   |',
-    '+------------------+',
+    '+----------------------+',
+    '| <system_blueprint /> |',
+    '| [  inspect_spec  ]   |',
+    '+----------------------+',
   ].join('\n'),
 }
 
 export default function AsciiArt({ kind }: { kind: string }) {
-  return <pre className="ascii-art" aria-hidden="true">{artwork[kind] ?? artwork.project}</pre>
+  return (
+    <pre className="ascii-art" aria-hidden="true">
+      {artwork[kind] ?? artwork.project}
+    </pre>
+  )
 }

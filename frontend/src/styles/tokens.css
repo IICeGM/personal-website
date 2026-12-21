@@ -1,0 +1,110 @@
+/*
+ * Authoritative Design System Tokens — Blue / White / Black (WCAG AA+ Contrast)
+ * Single source of truth used by both shadcn/ui primitives and layout stylesheets.
+ */
+:root,
+[data-theme='light'] {
+  --radius: 0.25rem;
+
+  /* Core Surfaces & Ink */
+  --background: #f8fafc;
+  --foreground: #090d14;
+  --card: #ffffff;
+  --card-foreground: #090d14;
+  --popover: #ffffff;
+  --popover-foreground: #090d14;
+
+  /* Brand Primary (Electric Cobalt Blue + Pure White Ink) */
+  --primary: #0052ff;
+  --primary-hover: #0041cc;
+  --primary-foreground: #ffffff;
+
+  /* Secondary (Ice Blue Surface + Deep Navy Ink) */
+  --secondary: #e8f0fe;
+  --secondary-foreground: #0a2463;
+
+  /* Muted & Subtle Surfaces */
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+
+  /* Accent Tint (Soft Cobalt Surface + High-Contrast Cobalt Ink) */
+  --accent: #dbeafe;
+  --accent-foreground: #003cb3;
+
+  /* Semantic Status */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  /* Borders, Inputs & Focus Ring */
+  --border: #cbd5e1;
+  --border-strong: #090d14;
+  --input: #cbd5e1;
+  --ring: #0052ff;
+
+  /* Architectural Grid & Terminal Surface */
+  --bg-grid-line: rgba(15, 23, 42, 0.055);
+  --header-glass: rgba(248, 250, 252, 0.9);
+  --button-shadow: 3px 3px 0px #090d14;
+
+  --terminal-bg: #0b0f17;
+  --terminal-header: #111827;
+  --terminal-border: #1e293b;
+  --terminal-ink: #f1f5f9;
+  --terminal-muted: #94a3b8;
+  --terminal-accent: #38bdf8;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif;
+  --font-body: 'Geist Variable', 'IBM Plex Sans Thai', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+.dark,
+[data-theme='dark'] {
+  /* Core Surfaces & Ink (Deep Obsidian + Crisp White) */
+  --background: #080b10;
+  --foreground: #f8fafc;
+  --card: #0e141e;
+  --card-foreground: #f8fafc;
+  --popover: #0e141e;
+  --popover-foreground: #f8fafc;
+
+  /* Brand Primary (Luminous Sky Blue + Deep Navy-Black Ink) */
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-foreground: #06111d;
+
+  /* Secondary (Slate-Blue Surface + Crisp Sky Ink) */
+  --secondary: #152236;
+  --secondary-foreground: #e0f2fe;
+
+  /* Muted & Subtle Surfaces */
+  --muted: #131b27;
+  --muted-foreground: #94a3b8;
+
+  /* Accent Tint (Deep Blue Surface + Luminous Sky Ink) */
+  --accent: #162844;
+  --accent-foreground: #7dd3fc;
+
+  /* Semantic Status */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  /* Borders, Inputs & Focus Ring */
+  --border: #243247;
+  --border-strong: #38bdf8;
+  --input: #2a3a52;
+  --ring: #38bdf8;
+
+  /* Architectural Grid & Terminal Surface */
+  --bg-grid-line: rgba(148, 163, 184, 0.06);
+  --header-glass: rgba(8, 11, 16, 0.9);
+  --button-shadow: 3px 3px 0px #38bdf8;
+
+  --terminal-bg: #05070b;
+  --terminal-header: #0b1018;
+  --terminal-border: #243247;
+  --terminal-ink: #f8fafc;
+  --terminal-muted: #94a3b8;
+  --terminal-accent: #38bdf8;
+}

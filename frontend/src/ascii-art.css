@@ -1,24 +1,27 @@
 .ascii-art {
   margin: 0;
   max-width: 100%;
+  overflow-x: auto;
   color: inherit;
-  font: 700 12px/1.4 'Space Mono', monospace;
+  font: 700 12px/1.55 var(--font-mono);
   letter-spacing: 0;
   white-space: pre;
 }
 
 .project-preview.ascii-preview,
 .projects-preview.ascii-preview {
-  background: #e7f2ff;
-  border-color: #3e92cc;
-  color: #0a2463;
+  background: var(--terminal-bg);
+  border-color: var(--terminal-border);
+  color: var(--terminal-accent);
 }
 
 .ascii-preview .ascii-art {
-  font-size: 16px;
-  line-height: 1.25;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 @media (max-width: 900px) {
-  .portrait-placeholder .ascii-art { font-size: 11px; }
+  .ascii-preview .ascii-art {
+    font-size: 11px;
+  }
 }
